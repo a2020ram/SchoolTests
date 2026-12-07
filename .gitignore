@@ -12,6 +12,10 @@ dist
 dist-ssr
 *.local
 
+# Тяжёлые сканы учебников — храните локально в sources/, не в git
+*.pdf
+*.PDF
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
