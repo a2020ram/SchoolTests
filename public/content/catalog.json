@@ -1,0 +1,23 @@
+{
+  "subjects": [
+    {
+      "id": "biology",
+      "title": "Биология",
+      "grade": "6",
+      "order": 1,
+      "description": "Демо: параграфы по клетке и фотосинтезу. Замените своими материалами из sources/.",
+      "paragraphs": [
+        {
+          "id": "cell-structure",
+          "title": "§1. Строение клетки",
+          "order": 1
+        },
+        {
+          "id": "photosynthesis",
+          "title": "§2. Фотосинтез",
+          "order": 2
+        }
+      ]
+    }
+  ]
+}
