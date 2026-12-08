@@ -34,6 +34,30 @@ type QuizSession = {
 }
 
 let quizSession: QuizSession | null = null
+let buildInfoText = ''
+let buildInfoLoaded = false
+
+async function ensureBuildInfo(): Promise<void> {
+  if (buildInfoLoaded) return
+  buildInfoLoaded = true
+  try {
+    const res = await fetch(`${import.meta.env.BASE_URL}build-info.json`)
+    if (!res.ok) return
+    const data = (await res.json()) as { pushedAt?: string }
+    if (!data.pushedAt) return
+    const d = new Date(data.pushedAt)
+    if (Number.isNaN(d.getTime())) return
+    buildInfoText = `Обновлено: ${d.toLocaleString('ru-RU', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+    })}`
+  } catch {
+    /* нет файла до сборки */
+  }
+}
 
 function el<K extends keyof HTMLElementTagNameMap>(
   tag: K,
@@ -62,7 +86,7 @@ function badgeClass(label: string): string {
   return 'badge badge-none'
 }
 
-function shell(content: Node, title = 'SchoolTests') {
+function shell(content: Node, title = 'SchoolTests', showBuildStamp = false) {
   document.title = title
   app!.replaceChildren()
   const top = el('header', { className: 'topbar' },
@@ -86,6 +110,9 @@ function shell(content: Node, title = 'SchoolTests') {
     ),
   )
   app!.append(top, content)
+  if (showBuildStamp && buildInfoText) {
+    app!.append(el('div', { className: 'build-stamp' }, buildInfoText))
+  }
 }
 
 async function renderHome() {
@@ -117,7 +144,7 @@ async function renderHome() {
     grid.append(card)
   }
   wrap.append(grid)
-  shell(wrap)
+  shell(wrap, 'SchoolTests', true)
 }
 
 async function renderSubject(subjectId: string) {
@@ -520,6 +547,7 @@ async function renderResult(subjectId: string, paragraphId: string, attemptIndex
 }
 
 async function render() {
+  await ensureBuildInfo()
   try {
     const route = parseHash()
     switch (route.name) {

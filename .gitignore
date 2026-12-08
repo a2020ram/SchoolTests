@@ -8,6 +8,7 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
+public/build-info.json
 dist
 dist-ssr
 *.local
@@ -15,6 +16,10 @@ dist-ssr
 # Тяжёлые сканы учебников — храните локально в sources/, не в git
 *.pdf
 *.PDF
+
+# Telegram bridge
+.tg_outbox/
+.tg_inbox/
 
 # Editor directories and files
 .vscode/*
