@@ -1,0 +1,43 @@
+{
+  "subjects": [
+    {
+      "id": "biology",
+      "title": "Биология",
+      "grade": "6",
+      "order": 1,
+      "description": "Пасечник и др., 6 класс (Просвещение). Параграфы 6–11.",
+      "paragraphs": [
+        {
+          "id": "p06-plant-organs",
+          "title": "§6. Органы растения",
+          "order": 6
+        },
+        {
+          "id": "p07-seed-structure",
+          "title": "§7. Строение семян",
+          "order": 7
+        },
+        {
+          "id": "p08-root-types",
+          "title": "§8. Виды корней и типы корневых систем",
+          "order": 8
+        },
+        {
+          "id": "p09-root-modifications",
+          "title": "§9. Видоизменения корней",
+          "order": 9
+        },
+        {
+          "id": "p10-shoot-bud",
+          "title": "§10. Побег. Развитие побега из почки",
+          "order": 10
+        },
+        {
+          "id": "p11-stem-structure",
+          "title": "§11. Строение стебля",
+          "order": 11
+        }
+      ]
+    }
+  ]
+}
