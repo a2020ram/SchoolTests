@@ -1,0 +1,5 @@
+Оригинал методички (локально, не в git):
+
+H:\E\Arslan\AI_Cursor_projs\schooltests\.tg_inbox\tg-807-1797687558194_Нормативы РФВЕ 2026.pdf
+
+Копия для удобства может лежать в sources/rfve/ (файл в .gitignore по *.pdf).

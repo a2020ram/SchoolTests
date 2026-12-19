@@ -551,6 +551,33 @@
           "order": 53
         }
       ]
+    },
+    {
+      "id": "rfve",
+      "title": "РФВЕ — Кёкусинкай",
+      "grade": "кю/дан",
+      "order": 4,
+      "description": "Нормативы РФВЕ 2026 (Илюшин С.Н.). Кю 11→1, дан I–III, этикет, термины.",
+      "paragraphs": [
+        { "id": "p00_org", "title": "О методичке и РФВЕ", "order": 0 },
+        { "id": "k11", "title": "11-й кю", "order": 11 },
+        { "id": "k10", "title": "10-й кю", "order": 10 },
+        { "id": "k09", "title": "9-й кю", "order": 9 },
+        { "id": "k08", "title": "8-й кю", "order": 8 },
+        { "id": "k07", "title": "7-й кю", "order": 7 },
+        { "id": "k06", "title": "6-й кю", "order": 6 },
+        { "id": "k05", "title": "5-й кю", "order": 5 },
+        { "id": "k04", "title": "4-й кю", "order": 4 },
+        { "id": "k03", "title": "3-й кю", "order": 3 },
+        { "id": "k02", "title": "2-й кю", "order": 2 },
+        { "id": "k01", "title": "1-й кю", "order": 1 },
+        { "id": "dan_common", "title": "Дан-тесты: общие требования", "order": 20 },
+        { "id": "dan1", "title": "Сёдан — I Дан", "order": 21 },
+        { "id": "dan2", "title": "Нидан — II Дан", "order": 22 },
+        { "id": "dan3", "title": "Сандан — III Дан", "order": 23 },
+        { "id": "glossary", "title": "Термины (словарь)", "order": 30 },
+        { "id": "etiquette", "title": "Этикет додзё", "order": 31 }
+      ]
     }
   ]
 }
