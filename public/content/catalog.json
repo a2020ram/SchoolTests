@@ -575,7 +575,7 @@
         { "id": "dan1", "title": "Сёдан — I Дан", "order": 21 },
         { "id": "dan2", "title": "Нидан — II Дан", "order": 22 },
         { "id": "dan3", "title": "Сандан — III Дан", "order": 23 },
-        { "id": "glossary", "title": "Термины (словарь)", "order": 30 },
+        { "id": "glossary", "title": "Термины (полный словарь)", "order": 30 },
         { "id": "etiquette", "title": "Этикет додзё", "order": 31 }
       ]
     }

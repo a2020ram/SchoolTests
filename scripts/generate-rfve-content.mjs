@@ -1,3 +1,5 @@
+// Устарело: полные параграфы кю и словарь собирает scripts/build_rfve_full.py
+// (не запускать этот файл — он перезапишет вычитанный контент краткими списками).
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
