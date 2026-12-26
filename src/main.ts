@@ -535,7 +535,7 @@ function formatGiven(question: Question, given: unknown): string {
   return String(given)
 }
 
-function formatCorrect(question: Question): string {
+function formatCorrect(question: Question, given?: unknown): string {
   switch (question.type) {
     case 'single':
       return question.choices[question.answer]
@@ -543,12 +543,29 @@ function formatCorrect(question: Question): string {
       return question.answer.map((i) => question.choices[i]).join('; ')
     case 'order':
       return question.answer.map((i) => question.items[i]).join(' → ')
-    case 'gap':
-      return question.answer
-    case 'match':
-      return (question as MatchQuestion).pairs
-        .map((p) => `${p.left} → ${p.right}`)
-        .join('; ')
+    case 'gap': {
+      const q = question as GapQuestion
+      if (q.accept?.length) {
+        const all = [q.answer, ...q.accept]
+        const unique = [...new Set(all.map((a) => a.trim()))]
+        if (unique.length > 1) return unique.join(' или ')
+      }
+      return q.answer
+    }
+    case 'match': {
+      const q = question as MatchQuestion
+      if (Array.isArray(given)) {
+        const wrong = q.pairs
+          .map((p, i) => {
+            const pick = given[i]
+            if (typeof pick === 'number' && pick === q.answer[i]) return null
+            return `${p.left} → ${p.right}`
+          })
+          .filter(Boolean)
+        if (wrong.length) return wrong.join('; ')
+      }
+      return q.pairs.map((p) => `${p.left} → ${p.right}`).join('; ')
+    }
   }
   return '—'
 }
@@ -595,10 +612,12 @@ async function renderResult(subjectId: string, paragraphId: string, attemptIndex
       el('p', { className: 'meta' }, `Твой ответ: ${formatGiven(q, d.given)}`),
     )
     if (!d.correct) {
-      item.append(el('p', { className: 'meta' }, `Правильно: ${formatCorrect(q)}`))
+      item.append(el('p', { className: 'meta' }, `Правильно: ${formatCorrect(q, d.given)}`))
     }
     item.append(el('p', null, q.explanation))
-    if (q.quote) item.append(el('blockquote', { className: 'quote' }, q.quote))
+    if (q.quote && q.type !== 'match') {
+      item.append(el('blockquote', { className: 'quote' }, q.quote))
+    }
     list.append(item)
   }
   wrap.append(el('h2', null, 'Разбор'), list)
