@@ -329,6 +329,32 @@ a.card:hover {
   list-style: none;
 }
 
+.match-grid {
+  display: grid;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.match-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) minmax(160px, 1.2fr);
+  gap: 10px;
+  align-items: center;
+}
+
+.match-left {
+  font-weight: 600;
+}
+
+.match-select {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  font: inherit;
+  background: #fff;
+}
+
 .order-item {
   display: flex;
   gap: 8px;

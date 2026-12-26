@@ -21,11 +21,19 @@ export function checkAnswer(question: Question, given: unknown): boolean {
         given.every((v, i) => Number(v) === question.answer[i])
       )
     }
-    case 'gap':
-      return (
-        typeof given === 'string' &&
-        normalizeGap(given) === normalizeGap(question.answer)
-      )
+    case 'gap': {
+      if (typeof given !== 'string') return false
+      const variants = [question.answer, ...(question.accept ?? [])]
+      const g = normalizeGap(given)
+      return variants.some((v) => normalizeGap(v) === g)
+    }
+    case 'match': {
+      if (!Array.isArray(given) || given.length !== question.answer.length) return false
+      return question.answer.every((rightIdx, leftIdx) => {
+        const v = given[leftIdx]
+        return typeof v === 'number' && !Number.isNaN(v) && v === rightIdx
+      })
+    }
   }
 }
 

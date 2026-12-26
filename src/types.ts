@@ -1,4 +1,4 @@
-export type QuestionType = 'single' | 'multi' | 'order' | 'gap'
+export type QuestionType = 'single' | 'multi' | 'order' | 'gap' | 'match'
 
 export interface SubjectMeta {
   id: string
@@ -57,11 +57,34 @@ export interface GapQuestion {
   type: 'gap'
   prompt: string
   answer: string
+  /** Допустимые варианты (другой падеж, синоним); сравнение без учёта регистра */
+  accept?: string[]
   explanation: string
   quote?: string
 }
 
-export type Question = SingleQuestion | MultiQuestion | OrderQuestion | GapQuestion
+export interface MatchPair {
+  left: string
+  right: string
+}
+
+export interface MatchQuestion {
+  id: string
+  type: 'match'
+  prompt: string
+  pairs: MatchPair[]
+  /** Для строки i — индекс правильного варианта справа (в порядке pairs) */
+  answer: number[]
+  explanation: string
+  quote?: string
+}
+
+export type Question =
+  | SingleQuestion
+  | MultiQuestion
+  | OrderQuestion
+  | GapQuestion
+  | MatchQuestion
 
 export interface TestData {
   title: string

@@ -14,6 +14,7 @@ import { navigate, onRouteChange, parseHash } from './router'
 import type {
   Attempt,
   GapQuestion,
+  MatchQuestion,
   MultiQuestion,
   OrderQuestion,
   Question,
@@ -31,6 +32,7 @@ type QuizSession = {
   index: number
   answers: Record<string, unknown>
   orderShuffles: Record<string, number[]>
+  matchShuffles: Record<string, number[]>
 }
 
 let quizSession: QuizSession | null = null
@@ -259,9 +261,13 @@ function ensureQuizSession(
     return quizSession
   }
   const orderShuffles: Record<string, number[]> = {}
+  const matchShuffles: Record<string, number[]> = {}
   for (const q of test.questions) {
     if (q.type === 'order') {
       orderShuffles[q.id] = shuffledOrderIndices(q.id, q.items.length)
+    }
+    if (q.type === 'match') {
+      matchShuffles[q.id] = shuffledOrderIndices(`${q.id}:match`, q.pairs.length)
     }
   }
   quizSession = {
@@ -271,6 +277,7 @@ function ensureQuizSession(
     index: 0,
     answers: {},
     orderShuffles,
+    matchShuffles,
   }
   return quizSession
 }
@@ -295,6 +302,13 @@ function collectCurrentAnswer(question: Question, root: HTMLElement): unknown {
       return [...list.querySelectorAll<HTMLElement>('[data-idx]')].map((n) =>
         Number(n.dataset.idx),
       )
+    }
+    case 'match': {
+      const selects = [...root.querySelectorAll<HTMLSelectElement>('select.match-select')]
+      if (!selects.length) return null
+      return selects
+        .sort((a, b) => Number(a.dataset.left) - Number(b.dataset.left))
+        .map((s) => (s.value === '' ? NaN : Number(s.value)))
     }
   }
 }
@@ -391,6 +405,34 @@ function renderQuestionControls(question: Question, session: QuizSession): HTMLE
     box.append(el('p', { className: 'meta' }, 'Расставь в правильном порядке стрелками.'), list)
   }
 
+  if (question.type === 'match') {
+    const q = question as MatchQuestion
+    const shuffle =
+      session.matchShuffles[q.id] ?? q.pairs.map((_, i) => i)
+    const savedArr = Array.isArray(saved) ? (saved as number[]) : []
+    const grid = el('div', { className: 'match-grid' })
+    q.pairs.forEach((pair, leftIdx) => {
+      const row = el('div', { className: 'match-row' })
+      row.append(el('span', { className: 'match-left' }, pair.left))
+      const select = el('select', {
+        className: 'match-select',
+        'data-left': String(leftIdx),
+      }) as HTMLSelectElement
+      select.append(el('option', { value: '' }, '— выбери —'))
+      shuffle.forEach((rightCanonIdx) => {
+        const opt = el('option', { value: String(rightCanonIdx) }, q.pairs[rightCanonIdx].right)
+        if (savedArr[leftIdx] === rightCanonIdx) opt.selected = true
+        select.append(opt)
+      })
+      row.append(select)
+      grid.append(row)
+    })
+    box.append(
+      el('p', { className: 'meta' }, 'Сопоставь: слева тип, справа пример из §.'),
+      grid,
+    )
+  }
+
   return box
 }
 
@@ -478,7 +520,19 @@ function formatGiven(question: Question, given: unknown): string {
       return given.map((i) => question.items[Number(i)]).join(' → ')
     case 'gap':
       return String(given)
+    case 'match': {
+      const q = question as MatchQuestion
+      if (!Array.isArray(given)) return 'нет ответа'
+      return q.pairs
+        .map((p, i) => {
+          const ri = given[i]
+          if (typeof ri !== 'number' || Number.isNaN(ri)) return `${p.left} → ?`
+          return `${p.left} → ${q.pairs[ri]?.right ?? '?'}`
+        })
+        .join('; ')
+    }
   }
+  return String(given)
 }
 
 function formatCorrect(question: Question): string {
@@ -491,7 +545,12 @@ function formatCorrect(question: Question): string {
       return question.answer.map((i) => question.items[i]).join(' → ')
     case 'gap':
       return question.answer
+    case 'match':
+      return (question as MatchQuestion).pairs
+        .map((p) => `${p.left} → ${p.right}`)
+        .join('; ')
   }
+  return '—'
 }
 
 async function renderResult(subjectId: string, paragraphId: string, attemptIndex: number) {
